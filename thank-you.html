@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Thank You | Diamond Dealers – Luxury Residences in Mumbai</title>
+  <meta name="description" content="Thank you for enquiring about Diamond Dealers luxury residential apartments in Mumbai, Maharashtra." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-olive-soft: #F4F6F1;
+      --olive-primary: #4A543E;
+      --olive-hover: #3A4230;
+      --olive-dark: #363D2E;
+      --gold-champagne: #C5A880;
+      --gold-metallic: #B39468;
+      --text-charcoal: #232622;
+      --text-muted: #5A6055;
+      --border-light: #E2E6DC;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --shadow-sm: 0 2px 10px rgba(54, 61, 46, 0.05);
+      --shadow-md: 0 10px 30px rgba(54, 61, 46, 0.08);
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-charcoal);
+      background-color: var(--bg-olive-soft);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: var(--font-serif);
+      color: var(--olive-dark);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header (Matches Landing Page Navbar) */
+    .navbar {
+      background-color: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border-light);
+      padding: 16px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--olive-dark);
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--gold-metallic);
+      margin-top: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-charcoal);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-metallic);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1.5px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--olive-primary);
+      color: #FFFFFF;
+      border-color: var(--olive-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--olive-hover);
+      border-color: var(--olive-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: #FFFFFF;
+      color: var(--olive-primary);
+      border-color: var(--olive-primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-olive-soft);
+      border-color: var(--gold-champagne);
+      transform: translateY(-1px);
+    }
+
+    /* Main Confirmation Section */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 24px;
+    }
+
+    .thank-you-card {
+      width: 100%;
+      max-width: 740px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--gold-champagne);
+      border-radius: var(--radius-md);
+      padding: 56px 44px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      animation: fadeUp 0.6s ease-out both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .check-circle {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background-color: var(--bg-olive-soft);
+      border: 2px solid var(--gold-champagne);
+      color: var(--olive-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      animation: scaleIn 0.5s ease-out 0.15s both;
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold-metallic);
+      margin-bottom: 10px;
+    }
+
+    .thank-you-card h1 {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      margin-bottom: 14px;
+    }
+
+    .lead-message {
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--olive-dark);
+      margin-bottom: 10px;
+    }
+
+    .sub-message {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 36px;
+    }
+
+    .gold-divider {
+      width: 56px;
+      height: 2px;
+      background-color: var(--gold-champagne);
+      margin: 0 auto 32px;
+    }
+
+    /* Enquiry Information Card */
+    .enquiry-summary {
+      background-color: var(--bg-olive-soft);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 28px 24px;
+      margin-bottom: 36px;
+      text-align: left;
+    }
+
+    .enquiry-summary-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--olive-dark);
+      margin-bottom: 16px;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .summary-item {
+      text-align: center;
+      padding: 8px 10px;
+    }
+
+    .summary-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold-metallic);
+      margin-bottom: 6px;
+    }
+
+    .summary-value {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--olive-dark);
+    }
+
+    /* CTA Buttons */
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .cta-group .btn {
+      min-width: 170px;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--olive-dark);
+      color: rgba(255, 255, 255, 0.82);
+      padding: 56px 0 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 40px;
+      margin-bottom: 36px;
+    }
+
+    footer h4 {
+      color: var(--gold-champagne);
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+    }
+
+    footer .brand-name {
+      color: #FFFFFF;
+    }
+
+    footer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    footer ul a:hover {
+      color: var(--gold-champagne);
+    }
+
+    .rera-box {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border: 1px solid rgba(197, 168, 128, 0.45);
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      color: #FFFFFF;
+      display: inline-block;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      main {
+        padding: 48px 16px;
+      }
+      .thank-you-card {
+        padding: 36px 22px;
+      }
+      .summary-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .summary-item {
+        border-bottom: 1px solid var(--border-light);
+        padding-bottom: 12px;
+      }
+      .summary-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .cta-group {
+        flex-direction: column;
+      }
+      .cta-group .btn {
+        width: 100%;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index-updated.html#home" class="brand">
+        <span class="brand-name">DIAMOND DEALERS</span>
+        <span class="brand-sub">Mumbai Luxury Residences</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index-updated.html#home">Home</a></li>
+        <li><a href="index-updated.html#highlights">Property Highlights</a></li>
+        <li><a href="index-updated.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main Confirmation Section -->
+  <main>
+    <div class="thank-you-card" role="region" aria-labelledby="thank-you-heading">
+      <div class="check-circle" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+
+      <span class="eyebrow">Enquiry Received</span>
+      <h1 id="thank-you-heading">Thank You for Your Interest!</h1>
+      <p class="lead-message">Thank you for enquiring about Diamond Dealers.</p>
+      <p class="sub-message">Our team will get in touch with you soon to assist you with your luxury property enquiry.</p>
+
+      <div class="gold-divider"></div>
+
+      <!-- Enquiry Information Card (Non-personal project summary only) -->
+      <div class="enquiry-summary">
+        <div class="enquiry-summary-title">Your Property Enquiry Summary</div>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <span class="summary-label">Property Type</span>
+            <span class="summary-value">Luxury Residential Flats</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Location</span>
+            <span class="summary-value">Mumbai</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Starting Price</span>
+            <span class="summary-value">₹3 Crore onwards</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Call-to-Action Buttons (All styled in pure white with olive green text & border) -->
+      <div class="cta-group">
+        <a href="index-updated.html" class="btn btn-outline">Back to Home</a>
+        <a href="tel:+919442237865" class="btn btn-outline">Contact Us</a>
+        <a href="https://wa.me/919442237865?text=Hello%20Diamond%20Dealers%2C%20I%20just%20submitted%20an%20enquiry%20and%20would%20like%20to%20speak%20with%20your%20team." target="_blank" rel="noopener" class="btn btn-outline">WhatsApp Us</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="brand-name">DIAMOND DEALERS</span>
+          <p style="margin-top: 12px; font-size: 0.9rem; max-width: 380px;">Luxury residential apartments in Mumbai, Maharashtra, India. Thoughtfully curated living spaces starting at ₹3 Crore onwards.</p>
+          <div class="rera-box">
+            <strong>MahaRERA Registration:</strong> P51900000000
+          </div>
+        </div>
+
+        <div>
+          <h4>Contact Details</h4>
+          <ul>
+            <li>Phone: <a href="tel:+919442237865">+91 94422 37865</a></li>
+            <li>WhatsApp: <a href="https://wa.me/919442237865" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
+            <li>Email: enquiries@diamonddealers-placeholder.com</li>
+            <li>Location: Mumbai, Maharashtra, India</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Diamond Dealers. All rights reserved.</span>
+        <div style="display: flex; gap: 20px;">
+          <a href="index-updated.html#privacy-policy">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Conversion Tracking Preparation (No fake IDs, prevents duplicate events on refresh) -->
+  <script>
+    (function () {
+      // Only fire a conversion signal if navigated immediately after a confirmed backend submission.
+      // The landing page will set sessionStorage.setItem('dd_pending_conversion', 'true')
+      // ONLY AFTER the Supabase API confirms the lead was successfully saved.
+      const isPendingConversion = sessionStorage.getItem('dd_pending_conversion') === 'true';
+
+      if (isPendingConversion) {
+        // Immediately clear the flag so refreshing thank-you.html NEVER triggers a duplicate conversion
+        sessionStorage.removeItem('dd_pending_conversion');
+
+        // Future Google Tag Manager / Google Ads dataLayer push (Stage 7)
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'lead_form_submission_confirmed',
+          property_type: 'Luxury Residential Flats',
+          location: 'Mumbai'
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin CRM Dashboard | Diamond Dealers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-olive-soft: #F4F6F1;
+      --olive-primary: #4A543E;
+      --olive-hover: #3A4230;
+      --olive-dark: #363D2E;
+      --gold-champagne: #C5A880;
+      --gold-metallic: #B39468;
+      --text-charcoal: #232622;
+      --text-muted: #5A6055;
+      --border-light: #E2E6DC;
+      --error-red: #B42318;
+      --error-bg: #FEF3F2;
+      --success-bg: #ECFDF3;
+      --success-text: #027A48;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --shadow-sm: 0 2px 10px rgba(54, 61, 46, 0.05);
+      --shadow-md: 0 10px 30px rgba(54, 61, 46, 0.08);
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --transition: all 0.25s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-charcoal);
+      background-color: var(--bg-olive-soft);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: var(--font-serif);
+      color: var(--olive-dark);
+      font-weight: 600;
+    }
+
+    button, input, select, textarea {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1.5px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--olive-primary);
+      color: #FFFFFF;
+      border-color: var(--olive-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--olive-hover);
+      border-color: var(--olive-hover);
+    }
+
+    .btn-outline {
+      background-color: #FFFFFF;
+      color: var(--olive-primary);
+      border-color: var(--olive-primary);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--bg-olive-soft);
+      border-color: var(--gold-champagne);
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 0.82rem;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Login View */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--gold-champagne);
+      border-radius: var(--radius-md);
+      padding: 40px 34px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .brand-lockup {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--olive-dark);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold-metallic);
+      margin-top: 5px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--olive-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 11px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      color: var(--text-charcoal);
+      background-color: #FFFFFF;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--olive-primary);
+      box-shadow: 0 0 0 3px rgba(74, 84, 62, 0.12);
+    }
+
+    .alert {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    .alert-error {
+      background-color: var(--error-bg);
+      color: var(--error-red);
+      border: 1px solid #FECDCA;
+    }
+
+    .alert-success {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #A6F4C5;
+    }
+
+    .login-note {
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Dashboard Header */
+    .topbar {
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-light);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .topbar-brand .brand-name { font-size: 1.4rem; }
+    .topbar-brand .brand-sub { font-size: 0.6rem; margin-top: 2px; }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-email {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding-right: 6px;
+    }
+
+    /* Main Container */
+    .dashboard-main {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+    }
+
+    .page-header {
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .page-header h1 {
+      font-size: 2rem;
+      line-height: 1.15;
+    }
+
+    .page-header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .kpi-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--gold-champagne);
+      border-radius: var(--radius-sm);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-card.highlight {
+      border-top-color: var(--olive-primary);
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .kpi-value {
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--olive-dark);
+      line-height: 1;
+    }
+
+    /* Filter Toolbar */
+    .toolbar {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr auto;
+      gap: 12px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toolbar input,
+    .toolbar select {
+      padding: 9px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background-color: #FFFFFF;
+      color: var(--text-charcoal);
+      width: 100%;
+    }
+
+    .toolbar input:focus,
+    .toolbar select:focus {
+      outline: none;
+      border-color: var(--olive-primary);
+    }
+
+    /* Table Card */
+    .table-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1040px;
+      text-align: left;
+    }
+
+    thead {
+      background-color: var(--bg-olive-soft);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    th {
+      padding: 13px 14px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--olive-dark);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 14px;
+      font-size: 0.87rem;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+      color: var(--text-charcoal);
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background-color: #FAFBFA; }
+
+    .lead-name { font-weight: 600; color: var(--olive-dark); }
+    .muted { color: var(--text-muted); font-size: 0.82rem; }
+
+    /* Status Badges */
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-new { background: #EEF2FF; color: #3538CD; }
+    .status-contacted { background: #FEF6E7; color: #B54708; }
+    .status-interested { background: #E9F5EE; color: #1E6B45; }
+    .status-site-visit { background: #F4F6F1; color: #3A4230; border: 1px solid var(--gold-champagne); }
+    .status-converted { background: #ECFDF3; color: #027A48; border: 1px solid #A6F4C5; }
+    .status-not-interested { background: #F2F4F7; color: #475467; }
+
+    /* States */
+    .state-box {
+      padding: 52px 24px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .state-box h3 {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    /* Modal for Editing Lead */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(35, 38, 34, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background-color: var(--bg-white);
+      border-radius: var(--radius-md);
+      border-top: 4px solid var(--gold-champagne);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 { font-size: 1.5rem; }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+
+    .modal-body { padding: 22px 24px; }
+
+    .modal-lead-meta {
+      background-color: var(--bg-olive-soft);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      background-color: #FAFBF9;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+      .toolbar { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .toolbar { grid-template-columns: 1fr; }
+      .dashboard-main { padding: 20px 14px 48px; }
+      .topbar { padding: 12px 14px; }
+      .admin-email { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= ADMIN LOGIN VIEW ================= -->
+  <div id="loginView" class="login-wrapper">
+    <div class="login-card">
+      <div class="brand-lockup">
+        <div class="brand-name">DIAMOND DEALERS</div>
+        <span class="brand-sub">Admin CRM Portal</span>
+      </div>
+
+      <div id="loginError" class="alert alert-error hidden"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Admin Email</label>
+          <input type="email" id="loginEmail" placeholder="admin@example.com" required autocomplete="username" />
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password" />
+        </div>
+
+        <button type="submit" id="loginBtn" class="btn btn-primary" style="width: 100%; margin-top: 6px;">
+          Sign In to CRM
+        </button>
+      </form>
+
+      <p class="login-note">Authorized Diamond Dealers administrators only. Public registration is disabled.</p>
+    </div>
+  </div>
+
+  <!-- ================= CRM DASHBOARD VIEW ================= -->
+  <div id="dashboardView" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <div class="brand-name">DIAMOND DEALERS</div>
+          <span class="brand-sub">Lead Management CRM</span>
+        </div>
+
+        <div class="topbar-actions">
+          <span id="adminEmailDisplay" class="admin-email"></span>
+          <button id="refreshBtn" class="btn btn-outline btn-sm">Refresh</button>
+          <button id="exportCsvBtn" class="btn btn-outline btn-sm">Export CSV</button>
+          <button id="logoutBtn" class="btn btn-primary btn-sm">Log Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <div class="page-header">
+        <div>
+          <h1>Enquiry Overview</h1>
+          <p>Live enquiries captured from the Diamond Dealers Mumbai landing page.</p>
+        </div>
+      </div>
+
+      <div id="dashboardAlert" class="alert hidden"></div>
+
+      <!-- KPI Cards (Calculated live from Supabase records) -->
+      <section class="kpi-grid" aria-label="Lead Summary Metrics">
+        <div class="kpi-card highlight">
+          <span class="kpi-label">Total Enquiries</span>
+          <div class="kpi-value" id="kpiTotal">0</div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">New</span>
+          <div class="kpi-value" id="kpiNew">0</div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Contacted</span>
+          <div class="kpi-value" id="kpiContacted">0</div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Interested</span>
+          <div class="kpi-value" id="kpiInterested">0</div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Site Visits</span>
+          <div class="kpi-value" id="kpiSiteVisit">0</div>
+        </div>
+        <div class="kpi-card highlight">
+          <span class="kpi-label">Converted</span>
+          <div class="kpi-value" id="kpiConverted">0</div>
+        </div>
+      </section>
+
+      <!-- Search, Filters & Sort -->
+      <section class="toolbar" aria-label="Filter Leads">
+        <input type="text" id="searchInput" placeholder="Search by name, mobile number, or email..." />
+
+        <select id="statusFilter">
+          <option value="ALL">All Statuses</option>
+          <option value="New">New</option>
+          <option value="Contacted">Contacted</option>
+          <option value="Interested">Interested</option>
+          <option value="Site Visit Scheduled">Site Visit Scheduled</option>
+          <option value="Converted">Converted</option>
+          <option value="Not Interested">Not Interested</option>
+        </select>
+
+        <select id="budgetFilter">
+          <option value="ALL">All Budgets</option>
+          <option value="₹3 Cr – ₹4 Cr">₹3 Cr – ₹4 Cr</option>
+          <option value="₹4 Cr – ₹6 Cr">₹4 Cr – ₹6 Cr</option>
+          <option value="₹6 Cr – ₹10 Cr">₹6 Cr – ₹10 Cr</option>
+          <option value="₹10 Cr+">₹10 Cr+</option>
+        </select>
+
+        <select id="sortOrder">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+        </select>
+
+        <button id="clearFiltersBtn" class="btn btn-outline btn-sm">Clear</button>
+      </section>
+
+      <!-- Leads Table -->
+      <section class="table-card">
+        <div id="loadingState" class="state-box">
+          <h3>Loading enquiries...</h3>
+          <p>Fetching live lead records from Supabase.</p>
+        </div>
+
+        <div id="emptyState" class="state-box hidden">
+          <h3>No matching enquiries found</h3>
+          <p>New enquiries submitted through your landing page will appear here automatically.</p>
+        </div>
+
+        <div id="tableScroll" class="table-scroll hidden">
+          <table>
+            <thead>
+              <tr>
+                <th>Full Name</th>
+                <th>Mobile</th>
+                <th>Email</th>
+                <th>Property Type</th>
+                <th>Budget</th>
+                <th>Preferred Time</th>
+                <th>Enquiry Date</th>
+                <th>Status</th>
+                <th>Follow-up</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= EDIT LEAD MODAL ================= -->
+  <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Manage Lead</h2>
+        <button id="closeModalBtn" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="editLeadForm">
+        <div class="modal-body">
+          <div class="modal-lead-meta" id="modalLeadMeta"></div>
+
+          <div id="modalError" class="alert alert-error hidden"></div>
+
+          <input type="hidden" id="editLeadId" />
+
+          <div class="form-group">
+            <label for="editStatus">Lead Status</label>
+            <select id="editStatus" required>
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Interested">Interested</option>
+              <option value="Site Visit Scheduled">Site Visit Scheduled</option>
+              <option value="Converted">Converted</option>
+              <option value="Not Interested">Not Interested</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="editFollowUpDate">Follow-up Date</label>
+            <input type="date" id="editFollowUpDate" />
+          </div>
+
+          <div class="form-group">
+            <label for="editNotes">Internal Notes</label>
+            <textarea id="editNotes" rows="4" placeholder="Add call summary, site visit notes, or client preferences..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancelModalBtn" class="btn btn-outline btn-sm">Cancel</button>
+          <button type="submit" id="saveLeadBtn" class="btn btn-primary btn-sm">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Supabase JS SDK (v2) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    // =========================================================================
+    // SUPABASE CONFIGURATION
+    // Replace these placeholders with your Project URL and Publishable Key.
+    // NEVER put a service_role or secret key in this file.
+    // =========================================================================
+    const SUPABASE_URL = 'https://bdexurnmrgkxkdzlfwoi.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_NzxuZjFKcoLW_hD3j-7HBA_hZU53SKd';
+
+    const supabaseClient = (window.supabase && SUPABASE_URL !== 'SUPABASE_URL' && SUPABASE_PUBLISHABLE_KEY !== 'SUPABASE_PUBLISHABLE_KEY')
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+      : null;
+
+    // DOM Elements
+    const loginView = document.getElementById('loginView');
+    const dashboardView = document.getElementById('dashboardView');
+    const loginForm = document.getElementById('loginForm');
+    const loginEmail = document.getElementById('loginEmail');
+    const loginPassword = document.getElementById('loginPassword');
+    const loginBtn = document.getElementById('loginBtn');
+    const loginError = document.getElementById('loginError');
+
+    const adminEmailDisplay = document.getElementById('adminEmailDisplay');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const exportCsvBtn = document.getElementById('exportCsvBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const dashboardAlert = document.getElementById('dashboardAlert');
+
+    const searchInput = document.getElementById('searchInput');
+    const statusFilter = document.getElementById('statusFilter');
+    const budgetFilter = document.getElementById('budgetFilter');
+    const sortOrder = document.getElementById('sortOrder');
+    const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+
+    const loadingState = document.getElementById('loadingState');
+    const emptyState = document.getElementById('emptyState');
+    const tableScroll = document.getElementById('tableScroll');
+    const leadsTableBody = document.getElementById('leadsTableBody');
+
+    const editModal = document.getElementById('editModal');
+    const editLeadForm = document.getElementById('editLeadForm');
+    const editLeadId = document.getElementById('editLeadId');
+    const editStatus = document.getElementById('editStatus');
+    const editFollowUpDate = document.getElementById('editFollowUpDate');
+    const editNotes = document.getElementById('editNotes');
+    const modalLeadMeta = document.getElementById('modalLeadMeta');
+    const modalError = document.getElementById('modalError');
+    const saveLeadBtn = document.getElementById('saveLeadBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const cancelModalBtn = document.getElementById('cancelModalBtn');
+
+    let allLeads = [];
+    let filteredLeads = [];
+
+    // Helpers
+    function showAlert(el, message, type = 'error') {
+      el.textContent = message;
+      el.className = `alert alert-${type}`;
+      el.classList.remove('hidden');
+    }
+
+    function hideAlert(el) {
+      el.textContent = '';
+      el.classList.add('hidden');
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatDate(isoString) {
+      if (!isoString) return '—';
+      const d = new Date(isoString);
+      if (isNaN(d.getTime())) return '—';
+      return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function getStatusClass(status) {
+      switch (status) {
+        case 'Contacted': return 'status-contacted';
+        case 'Interested': return 'status-interested';
+        case 'Site Visit Scheduled': return 'status-site-visit';
+        case 'Converted': return 'status-converted';
+        case 'Not Interested': return 'status-not-interested';
+        default: return 'status-new';
+      }
+    }
+
+    // View Switching
+    function showLoginView() {
+      dashboardView.classList.add('hidden');
+      loginView.classList.remove('hidden');
+    }
+
+    function showDashboardView(user) {
+      loginView.classList.add('hidden');
+      dashboardView.classList.remove('hidden');
+      adminEmailDisplay.textContent = user?.email || '';
+      fetchLeads();
+    }
+
+    // Check Config on Load
+    async function initApp() {
+      if (!supabaseClient) {
+        showAlert(loginError, 'Configuration needed: Replace SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in crm.html with your Supabase project credentials.');
+        loginBtn.disabled = true;
+        return;
+      }
+
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session?.user) {
+        showDashboardView(session.user);
+      } else {
+        showLoginView();
+      }
+    }
+
+    // Login Handler
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideAlert(loginError);
+
+      if (!supabaseClient) return;
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'Signing In...';
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: loginEmail.value.trim(),
+        password: loginPassword.value
+      });
+
+      loginBtn.disabled = false;
+      loginBtn.textContent = 'Sign In to CRM';
+
+      if (error) {
+        showAlert(loginError, error.message || 'Invalid email or password.');
+        return;
+      }
+
+      loginForm.reset();
+      showDashboardView(data.user);
+    });
+
+    // Logout Handler
+    logoutBtn.addEventListener('click', async () => {
+      if (!supabaseClient) return;
+      await supabaseClient.auth.signOut();
+      allLeads = [];
+      filteredLeads = [];
+      leadsTableBody.innerHTML = '';
+      showLoginView();
+    });
+
+    // Fetch Live Leads from Supabase
+    async function fetchLeads() {
+      hideAlert(dashboardAlert);
+      loadingState.classList.remove('hidden');
+      emptyState.classList.add('hidden');
+      tableScroll.classList.add('hidden');
+
+      const { data, error } = await supabaseClient
+        .from('leads')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      loadingState.classList.add('hidden');
+
+      if (error) {
+        showAlert(dashboardAlert, 'Could not load leads: ' + error.message);
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      allLeads = Array.isArray(data) ? data : [];
+      updateKPIs(allLeads);
+      applyFilters();
+    }
+
+    // Calculate KPIs from live database records
+    function updateKPIs(leads) {
+      document.getElementById('kpiTotal').textContent = leads.length;
+      document.getElementById('kpiNew').textContent = leads.filter(l => (l.lead_status || 'New') === 'New').length;
+      document.getElementById('kpiContacted').textContent = leads.filter(l => l.lead_status === 'Contacted').length;
+      document.getElementById('kpiInterested').textContent = leads.filter(l => l.lead_status === 'Interested').length;
+      document.getElementById('kpiSiteVisit').textContent = leads.filter(l => l.lead_status === 'Site Visit Scheduled').length;
+      document.getElementById('kpiConverted').textContent = leads.filter(l => l.lead_status === 'Converted').length;
+    }
+
+    // Filter & Sort Leads
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      const statusVal = statusFilter.value;
+      const budgetVal = budgetFilter.value;
+      const sortVal = sortOrder.value;
+
+      filteredLeads = allLeads.filter(lead => {
+        const matchesQuery = !query ||
+          (lead.full_name || '').toLowerCase().includes(query) ||
+          (lead.mobile_number || '').toLowerCase().includes(query) ||
+          (lead.email || '').toLowerCase().includes(query);
+
+        const leadStatus = lead.lead_status || 'New';
+        const matchesStatus = statusVal === 'ALL' || leadStatus === statusVal;
+        const matchesBudget = budgetVal === 'ALL' || lead.budget === budgetVal;
+
+        return matchesQuery && matchesStatus && matchesBudget;
+      });
+
+      filteredLeads.sort((a, b) => {
+        const dateA = new Date(a.created_at || 0).getTime();
+        const dateB = new Date(b.created_at || 0).getTime();
+        return sortVal === 'oldest' ? dateA - dateB : dateB - dateA;
+      });
+
+      renderTable(filteredLeads);
+    }
+
+    // Render Table
+    function renderTable(leads) {
+      if (leads.length === 0) {
+        tableScroll.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        leadsTableBody.innerHTML = '';
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      tableScroll.classList.remove('hidden');
+
+      leadsTableBody.innerHTML = leads.map(lead => {
+        const status = lead.lead_status || 'New';
+        return `
+          <tr>
+            <td>
+              <div class="lead-name">${escapeHtml(lead.full_name)}</div>
+              ${lead.internal_notes ? `<div class="muted" style="margin-top:4px;">Note: ${escapeHtml(lead.internal_notes).slice(0, 60)}${lead.internal_notes.length > 60 ? '...' : ''}</div>` : ''}
+            </td>
+            <td><a href="tel:${escapeHtml(lead.mobile_number)}">${escapeHtml(lead.mobile_number)}</a></td>
+            <td>${escapeHtml(lead.email)}</td>
+            <td>${escapeHtml(lead.property_type)}</td>
+            <td>${escapeHtml(lead.budget)}</td>
+            <td>${escapeHtml(lead.preferred_contact_time)}</td>
+            <td>${formatDate(lead.created_at)}</td>
+            <td><span class="status-badge ${getStatusClass(status)}">${escapeHtml(status)}</span></td>
+            <td>${lead.follow_up_date ? formatDate(lead.follow_up_date) : '—'}</td>
+            <td>
+              <button class="btn btn-outline btn-sm" onclick="openEditModal('${escapeHtml(lead.id)}')">Manage</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Modal Functions
+    window.openEditModal = function (id) {
+      const lead = allLeads.find(item => String(item.id) === String(id));
+      if (!lead) return;
+
+      hideAlert(modalError);
+      editLeadId.value = lead.id;
+      editStatus.value = lead.lead_status || 'New';
+      editFollowUpDate.value = lead.follow_up_date || '';
+      editNotes.value = lead.internal_notes || '';
+
+      modalLeadMeta.innerHTML = `
+        <strong>${escapeHtml(lead.full_name)}</strong><br/>
+        <span class="muted">${escapeHtml(lead.mobile_number)} • ${escapeHtml(lead.email)}</span><br/>
+        <span class="muted">${escapeHtml(lead.property_type)} • ${escapeHtml(lead.budget)}</span>
+      `;
+
+      editModal.classList.remove('hidden');
+    };
+
+    function closeModal() {
+      editModal.classList.add('hidden');
+      editLeadForm.reset();
+      hideAlert(modalError);
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    cancelModalBtn.addEventListener('click', closeModal);
+    editModal.addEventListener('click', (e) => {
+      if (e.target === editModal) closeModal();
+    });
+
+    // Save Lead Changes to Supabase
+    editLeadForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideAlert(modalError);
+
+      saveLeadBtn.disabled = true;
+      saveLeadBtn.textContent = 'Saving...';
+
+      const id = editLeadId.value;
+      const updates = {
+        lead_status: editStatus.value,
+        follow_up_date: editFollowUpDate.value || null,
+        internal_notes: editNotes.value.trim() || null
+      };
+
+      const { error } = await supabaseClient
+        .from('leads')
+        .update(updates)
+        .eq('id', id);
+
+      saveLeadBtn.disabled = false;
+      saveLeadBtn.textContent = 'Save Changes';
+
+      if (error) {
+        showAlert(modalError, 'Failed to save changes: ' + error.message);
+        return;
+      }
+
+      closeModal();
+      showAlert(dashboardAlert, 'Lead updated successfully.', 'success');
+      await fetchLeads();
+      setTimeout(() => hideAlert(dashboardAlert), 3500);
+    });
+
+    // Export CSV
+    function exportToCsv() {
+      if (filteredLeads.length === 0) {
+        showAlert(dashboardAlert, 'No leads available to export.');
+        return;
+      }
+
+      const headers = [
+        'Full Name',
+        'Mobile Number',
+        'Email',
+        'Property Type',
+        'Budget',
+        'Preferred Contact Time',
+        'Enquiry Date',
+        'Lead Status',
+        'Follow-up Date',
+        'Internal Notes'
+      ];
+
+      const escapeCsv = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+
+      const rows = filteredLeads.map(l => [
+        l.full_name,
+        l.mobile_number,
+        l.email,
+        l.property_type,
+        l.budget,
+        l.preferred_contact_time,
+        formatDate(l.created_at),
+        l.lead_status || 'New',
+        l.follow_up_date || '',
+        l.internal_notes || ''
+      ].map(escapeCsv).join(','));
+
+      const csvContent = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `diamond-dealers-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    // Event Listeners
+    refreshBtn.addEventListener('click', fetchLeads);
+    exportCsvBtn.addEventListener('click', exportToCsv);
+    searchInput.addEventListener('input', applyFilters);
+    statusFilter.addEventListener('change', applyFilters);
+    budgetFilter.addEventListener('change', applyFilters);
+    sortOrder.addEventListener('change', applyFilters);
+    clearFiltersBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      statusFilter.value = 'ALL';
+      budgetFilter.value = 'ALL';
+      sortOrder.value = 'newest';
+      applyFilters();
+    });
+
+    // Boot
+    initApp();
+  </script>
+</body>
+</html>
